@@ -3,6 +3,7 @@
 // @namespace    utc
 // @version      0.1
 // @match        https://vat.goa.gov.in/vatsoft/*
+// @match        https://gstprime2.nic.in/*
 // @require      https://cdn.jsdelivr.net/npm/dexie@4.0.11/dist/dexie.min.js
 // @require      https://raw.githubusercontent.com/kaushik-CMA/universal-table-collector/main/src/core/EventEmitter.js
 // @require      https://raw.githubusercontent.com/kaushik-CMA/universal-table-collector/main/src/database/DatabaseManager.js
@@ -22,8 +23,7 @@
             table: "#GridMain",
 
             columns: [
-                "Invoice No",
-                "Date",
+                "No Of Invoices",
                 "Taxable Value"
             ]
         }
