@@ -105,27 +105,70 @@
                 return result;
             }
 
+            // ----------------------------------
             // Resolve metadata
-            const metadata = typeof this.config.metadata === "function"
+            // ----------------------------------
+
+            let metadata = typeof this.config.metadata === "function"
                 ? await this.config.metadata()
-                : (this.config.metadata || {});
+                : this.config.metadata;
 
-            // Generate dataset identity
-            const datasetId = JSON.stringify(
-                Object.keys(metadata)
-                    .sort()
-                    .reduce((result, key) => {
-                        result[key] = metadata[key];
-                        return result;
-                    }, {})
-            ) || "default";
+            // Metadata is optional.
+            if (metadata == null) {
+                metadata = {};
+            }
 
-            // Check existing collection
-            const existing = await this.database.getCollection(
-                this.config.id,
-                datasetId
-            );
+            // Metadata must be an object.
+            if (
+                typeof metadata !== "object" ||
+                Array.isArray(metadata)
+            ) {
+                throw new Error("Metadata must be an object.");
+            }
 
+            // ----------------------------------
+            // Resolve dataset identity
+            // ----------------------------------
+
+            let datasetId;
+
+            if (typeof this.config.datasetId === "function") {
+
+                // Custom dataset identity takes priority.
+                datasetId = await this.config.datasetId(metadata);
+
+                if (
+                    typeof datasetId !== "string" ||
+                    !datasetId.trim()
+                ) {
+                    throw new Error(
+                        "Custom datasetId must return a non-empty string."
+                    );
+                }
+
+            } else {
+
+                const keys = Object.keys(metadata);
+
+                if (keys.length === 0) {
+
+                    // No metadata: use default dataset.
+                    datasetId = "default";
+
+                } else {
+
+                    // Metadata exists: create stable identity.
+                    const sortedMetadata = keys
+                        .sort()
+                        .reduce((result, key) => {
+                            result[key] = metadata[key];
+                            return result;
+                        }, {});
+
+                    datasetId = JSON.stringify(sortedMetadata);
+                }
+            }
+            
             const result = {
                 matched: true,
                 eligible: !existing,
