@@ -168,6 +168,14 @@
                     datasetId = JSON.stringify(sortedMetadata);
                 }
             }
+            // ----------------------------------
+            // Check existing collection
+            // ----------------------------------
+
+            const existing = await this.database.getCollection(
+                this.config.id,
+                datasetId
+            );
 
             const result = {
                 matched: true,
