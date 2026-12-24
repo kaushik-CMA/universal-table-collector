@@ -14,12 +14,18 @@
 (async function () {
     "use strict";
 
-        const collector = new UTC.TableCollector({
-        id: "wikipedia-test",
+            const collector = new UTC.TableCollector({
+        id: "tradestat-monthly",
 
         match: {
-            table: "table.wikitable"
-        }
+            table: "YOUR_TABLE_SELECTOR"
+        },
+
+        metadata: () => ({
+            month: "SELECTED_MONTH",
+            year: "SELECTED_YEAR",
+            region: "SELECTED_REGION"
+        })
     });
 
     await collector.init();
