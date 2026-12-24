@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         UTC - Basic Collector
 // @namespace    utc
-// @version      0.1
+// @version      0.2
 // @match        https://www.tradestat.commerce.gov.in/*
 // @require      https://cdn.jsdelivr.net/npm/dexie@4.0.11/dist/dexie.min.js
 // @require      https://raw.githubusercontent.com/kaushik-CMA/universal-table-collector/main/src/core/EventEmitter.js
@@ -14,35 +14,50 @@
 (async function () {
     "use strict";
 
-            const collector = new UTC.TableCollector({
-                id: "tradestat-monthly",
+    function getSelectedOption(id) {
+        const select = document.getElementById(id);
 
-                match: {
-                    table: "#example1"
-                },
+        if (!select) {
+            throw new Error(`Element not found: ${id}`);
+        }
 
-                metadata: () => ({
-                    report: "region-wise-export",
+        const option = select.options[select.selectedIndex];
 
-                    month: getSelectedOption("rwexddMonth").value,
-                    monthName: getSelectedOption("rwexddMonth").label,
+        return {
+            value: select.value,
+            label: option.textContent.trim()
+        };
+    }
 
-                    year: getSelectedOption("rwexddYear").value,
+    const collector = new UTC.TableCollector({
+        id: "tradestat-monthly",
 
-                    region: getSelectedOption("rwexComcode").value,
-                    regionName: getSelectedOption("rwexComcode").label,
+        match: {
+            table: "#example1"
+        },
 
-                    reportValue: getSelectedOption("rwexddReportVal").value,
-                    reportValueName: getSelectedOption("rwexddReportVal").label,
+        metadata: () => ({
+            report: "region-wise-export",
 
-                    yearType: getSelectedOption("rwexddReportYear").value,
-                    yearTypeName: getSelectedOption("rwexddReportYear").label
-                })
-            });
+            month: getSelectedOption("rwexddMonth").value,
+            monthName: getSelectedOption("rwexddMonth").label,
 
-            await collector.init();
+            year: getSelectedOption("rwexddYear").value,
 
-            const ui = new UTC.CollectorUI(collector);
-            ui.mount();
+            region: getSelectedOption("rwexComcode").value,
+            regionName: getSelectedOption("rwexComcode").label,
+
+            reportValue: getSelectedOption("rwexddReportVal").value,
+            reportValueName: getSelectedOption("rwexddReportVal").label,
+
+            yearType: getSelectedOption("rwexddReportYear").value,
+            yearTypeName: getSelectedOption("rwexddReportYear").label
+        })
+    });
+
+    await collector.init();
+
+    const ui = new UTC.CollectorUI(collector);
+    ui.mount();
 
 })();
