@@ -2,7 +2,7 @@
 // @name         UTC - Basic Collector
 // @namespace    utc
 // @version      0.1
-// @match        https://en.wikipedia.org/*
+// @match        https://www.tradestat.commerce.gov.in/*
 // @require      https://cdn.jsdelivr.net/npm/dexie@4.0.11/dist/dexie.min.js
 // @require      https://raw.githubusercontent.com/kaushik-CMA/universal-table-collector/main/src/core/EventEmitter.js
 // @require      https://raw.githubusercontent.com/kaushik-CMA/universal-table-collector/main/src/database/DatabaseManager.js
