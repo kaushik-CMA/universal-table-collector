@@ -15,22 +15,34 @@
     "use strict";
 
             const collector = new UTC.TableCollector({
-        id: "tradestat-monthly",
+                id: "tradestat-monthly",
 
-        match: {
-            table: "YOUR_TABLE_SELECTOR"
-        },
+                match: {
+                    table: "#example1"
+                },
 
-        metadata: () => ({
-            month: "SELECTED_MONTH",
-            year: "SELECTED_YEAR",
-            region: "SELECTED_REGION"
-        })
-    });
+                metadata: () => ({
+                    report: "region-wise-export",
 
-    await collector.init();
+                    month: getSelectedOption("rwexddMonth").value,
+                    monthName: getSelectedOption("rwexddMonth").label,
 
-    const ui = new UTC.CollectorUI(collector);
-    ui.mount();
+                    year: getSelectedOption("rwexddYear").value,
+
+                    region: getSelectedOption("rwexComcode").value,
+                    regionName: getSelectedOption("rwexComcode").label,
+
+                    reportValue: getSelectedOption("rwexddReportVal").value,
+                    reportValueName: getSelectedOption("rwexddReportVal").label,
+
+                    yearType: getSelectedOption("rwexddReportYear").value,
+                    yearTypeName: getSelectedOption("rwexddReportYear").label
+                })
+            });
+
+            await collector.init();
+
+            const ui = new UTC.CollectorUI(collector);
+            ui.mount();
 
 })();
