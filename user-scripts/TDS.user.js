@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         UTC - TDS Collector
 // @namespace    utc
-// @version      0.1
+// @version      0.2
 // @match        https://gstprime2.nic.in/*
 // @require      https://cdn.jsdelivr.net/npm/dexie@4.0.11/dist/dexie.min.js
 // @require      https://raw.githubusercontent.com/kaushik-CMA/universal-table-collector/main/src/core/EventEmitter.js
@@ -22,10 +22,16 @@
 
     const returnPeriod = params.get("convert_ret_period");
 
-    if (!returnPeriod) {
-        console.log("[UTC TDS] Return period not found.");
+    const gstin = params.get("gstin");
+
+    if (!returnPeriod || !gstin) {
+        console.log("[UTC TDS] Required query parameters missing.", {
+            returnPeriod,
+            gstin
+        });
         return;
     }
+
 
     // ----------------------------------
     // Initialize collector
@@ -39,7 +45,8 @@
         },
 
         metadata: () => ({
-            returnPeriod: returnPeriod
+            returnPeriod: returnPeriod,
+            GSTIN: gstin
         })
     });
 
@@ -53,7 +60,8 @@
     ui.mount();
 
     console.log("[UTC TDS] Collector initialized.", {
-        returnPeriod
+        returnPeriod,
+        gstin
     });
 
 })();
